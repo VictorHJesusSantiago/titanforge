@@ -52,7 +52,17 @@ export class LsmEngine implements StorageEngine {
   }
 
   private tableDir(name: string): string {
-    return path.join(this.tablesDir, name);
+    this.validateTableName(name);
+    const root = path.resolve(this.tablesDir);
+    const resolved = path.resolve(root, name);
+    if (path.dirname(resolved) !== root) throw new StorageError(`invalid table name "${name}"`);
+    return resolved;
+  }
+
+  private validateTableName(name: string): void {
+    if (typeof name !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]{0,127}$/.test(name)) {
+      throw new StorageError(`invalid table name "${String(name)}"`);
+    }
   }
 
   private tableDeps(name: string): { wal: Wal; tableName: string; minActiveReadTimestamp: () => number } {
@@ -125,6 +135,7 @@ export class LsmEngine implements StorageEngine {
   }
 
   createTable(name: string): TableStorage {
+    this.validateTableName(name);
     if (this.tables.has(name)) throw new StorageError(`table "${name}" already exists`);
     this.wal.append({ type: 'createTable', table: name });
     const table = new LsmTable(this.tableDir(name), this.tableDeps(name), this.flushThreshold);
@@ -133,6 +144,7 @@ export class LsmEngine implements StorageEngine {
   }
 
   dropTable(name: string): void {
+    this.validateTableName(name);
     if (!this.tables.has(name)) throw new StorageError(`table "${name}" does not exist`);
     this.wal.append({ type: 'dropTable', table: name });
     this.tables.delete(name);

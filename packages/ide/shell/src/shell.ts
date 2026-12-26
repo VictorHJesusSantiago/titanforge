@@ -24,7 +24,8 @@ interface CommandResult {
  * container: there are no real OS processes, no real package manager, no real filesystem. It is
  * a command-line parser (see parser.ts) plus a fixed set of builtin commands that read and
  * mutate a VFS instance, and a `run` command that transpiles + evaluates `.ts`/`.js` files in a
- * `new Function`-based sandbox. That is the entire feature surface, by design.
+ * `new Function`-based in-process evaluator. It is not an isolation boundary: run only code the
+ * user trusts. That is the entire feature surface, by design.
  *
  * Piping convention: `cmd1 | cmd2` runs cmd1, captures its stdout, and passes it to cmd2 as
  * `stdin` — an explicit string threaded through `execCommand`. There is no real file-descriptor
@@ -32,7 +33,7 @@ interface CommandResult {
  *   - `cat` with no file arguments echoes `stdin` (matches real `cat`'s "read from stdin" mode).
  *   - `echo` appends a trailing line of `stdin` (if any) after its argument output, so
  *     `producer | echo` lets you see both the echoed args and whatever flowed through the pipe.
- *   - `run` exposes the incoming `stdin` to the executed script as a sandboxed `stdin` variable
+ *   - `run` exposes the incoming `stdin` to the executed script as a `stdin` variable
  *     (a string, `''` when nothing was piped in), so a piped-into script can consume upstream
  *     output programmatically.
  * All other builtins ignore `stdin` — they have no sensible use for it in this scope.
@@ -250,8 +251,8 @@ export class Shell {
     const moduleObj = { exports: exportsObj };
 
     try {
-      // `new Function(...)` here IS the sandboxed evaluator that `run` exists to provide — the
-      // honest, documented scope of this command, not an accidental dynamic-eval footgun.
+      // This executes project code in the host JavaScript realm; it is not a sandbox. The shell
+      // only accepts user-authored VFS files, so callers must not treat imported code as isolated.
       const fn = new Function('console', 'stdin', 'exports', 'module', jsCode);
       fn(fakeConsole, stdin ?? '', exportsObj, moduleObj);
     } catch (e) {

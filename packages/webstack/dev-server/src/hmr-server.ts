@@ -10,6 +10,18 @@ export interface HmrServerOptions {
   port?: number;
 }
 
+function isLoopbackOrigin(origin: string): boolean {
+  try {
+    const url = new URL(origin);
+    return (
+      (url.protocol === 'http:' || url.protocol === 'https:') &&
+      ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname.toLowerCase())
+    );
+  } catch {
+    return false;
+  }
+}
+
 /**
  * The HMR transport: a real `ws` WebSocket server. Watched-file changes are pushed to every
  * connected client as an `HmrMessage`; the client-side runtime (`client.ts`) decides what to do
@@ -20,7 +32,14 @@ export class HmrServer {
   private readonly ready: Promise<void>;
 
   constructor(options: HmrServerOptions = {}) {
-    this.wss = new WebSocketServer({ port: options.port ?? 0 });
+    this.wss = new WebSocketServer({
+      port: options.port ?? 0,
+      host: '127.0.0.1',
+      verifyClient: (info, callback) => {
+        const origin = info.origin;
+        callback(!origin || isLoopbackOrigin(origin), 403, 'Origin not allowed');
+      },
+    });
     this.ready = new Promise((resolve) => this.wss.once('listening', () => resolve()));
   }
 
