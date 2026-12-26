@@ -213,7 +213,7 @@ flowchart LR
 
 </details>
 
-## 📐 Padrões de Projeto Aplicados
+## 🎨 Padrões de Projeto Aplicados
 
 <details>
 <summary>▶️ <strong>Clique para expandir / contrair esta seção</strong></summary>
@@ -304,7 +304,7 @@ Um sistema de arquivos virtual com estrutura de árvore real, o `ts.LanguageServ
 
 </details>
 
-## 📋 Regras de Negócio
+## 💼 Regras de Negócio
 
 <details>
 <summary>▶️ <strong>Clique para expandir / contrair esta seção</strong></summary>
@@ -325,7 +325,7 @@ Um sistema de arquivos virtual com estrutura de árvore real, o `ts.LanguageServ
 
 </details>
 
-## ✨ Requisitos Funcionais
+## ✅ Requisitos Funcionais
 
 <details>
 <summary>▶️ <strong>Clique para expandir / contrair esta seção</strong></summary>
@@ -349,7 +349,7 @@ Um sistema de arquivos virtual com estrutura de árvore real, o `ts.LanguageServ
 
 </details>
 
-## ⚙️ Requisitos Não Funcionais
+## ⚡ Requisitos Não Funcionais
 
 <details>
 <summary>▶️ <strong>Clique para expandir / contrair esta seção</strong></summary>

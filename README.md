@@ -213,7 +213,7 @@ flowchart LR
 
 </details>
 
-## 📐 Design Patterns Applied
+## 🎨 Design Patterns Applied
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -304,7 +304,7 @@ A real tree-structured virtual filesystem, TypeScript's own `ts.LanguageService`
 
 </details>
 
-## 📋 Business Rules
+## 💼 Business Rules
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -325,7 +325,7 @@ A real tree-structured virtual filesystem, TypeScript's own `ts.LanguageService`
 
 </details>
 
-## ✨ Functional Requirements
+## ✅ Functional Requirements
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
@@ -349,7 +349,7 @@ A real tree-structured virtual filesystem, TypeScript's own `ts.LanguageService`
 
 </details>
 
-## ⚙️ Non-Functional Requirements
+## ⚡ Non-Functional Requirements
 
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>

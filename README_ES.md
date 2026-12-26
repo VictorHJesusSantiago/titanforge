@@ -46,7 +46,7 @@
 
 ---
 
-## 📑 Índice de Contenidos
+## 📑 Tabla de Contenidos
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -213,7 +213,7 @@ flowchart LR
 
 </details>
 
-## 📐 Patrones de Diseño Aplicados
+## 🎨 Patrones de Diseño Aplicados
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -304,7 +304,7 @@ Un sistema de archivos virtual con estructura de árbol real, el `ts.LanguageSer
 
 </details>
 
-## 📋 Reglas de Negocio
+## 💼 Reglas de Negocio
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -325,7 +325,7 @@ Un sistema de archivos virtual con estructura de árbol real, el `ts.LanguageSer
 
 </details>
 
-## ✨ Requisitos Funcionales
+## ✅ Requisitos Funcionales
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -349,7 +349,7 @@ Un sistema de archivos virtual con estructura de árbol real, el `ts.LanguageSer
 
 </details>
 
-## ⚙️ Requisitos No Funcionales
+## ⚡ Requisitos No Funcionales
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
@@ -537,7 +537,7 @@ Pruebas notables:
 
 </details>
 
-## 📊 Métricas & Monitoreo
+## 📊 Métricas & Monitorización
 
 <details>
 <summary>▶️ <strong>Haz clic para expandir / contraer esta sección</strong></summary>
